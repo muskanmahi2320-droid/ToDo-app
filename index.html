@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Muskan's To-Do List</title>
+<style>
+  body { font-family: Arial; background: #ffe9f3; text-align: center; padding: 30px; }
+  h1 { color: #d63384; }
+  input { padding: 10px; width: 220px; border-radius: 10px; border: 1px solid #ccc; }
+  button { padding: 10px 15px; background: #d63384; color: white; border: none; border-radius: 10px; cursor: pointer; }
+  ul { list-style: none; padding: 0; max-width: 350px; margin: 20px auto; }
+  li { background: white; padding: 10px; margin: 8px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .done { text-decoration: line-through; color: grey; }
+  .del { background: red; padding: 5px 10px; }
+</style>
+</head>
+<body>
+<h1>✨ Muskan's To-Do List ✨</h1>
+<input type="text" id="taskInput" placeholder="Add new task...">
+<button onclick="addTask()">Add</button>
+<ul id="taskList"></ul>
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let taskText = input.value.trim();
+  if (taskText === "") { alert("Please write a task!"); return; }
+  let li = document.createElement("li");
+  let span = document.createElement("span");
+  span.textContent = taskText;
+  span.onclick = function() { span.classList.toggle("done"); }
+  let delBtn = document.createElement("button");
+  delBtn.textContent = "Delete";
+  delBtn.className = "del";
+  delBtn.onclick = function() { li.remove(); }
+  li.appendChild(span);
+  li.appendChild(delBtn);
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+</script>
+</body>
+</html>
